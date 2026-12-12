@@ -1,14 +1,8 @@
--- =========================================================
--- FullSport - Script de base de datos (MySQL 8+)
--- ATENCIÓN: borra y vuelve a crear la base "fullsport".
--- =========================================================
+
 DROP DATABASE IF EXISTS fullsport;
 CREATE DATABASE fullsport CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE fullsport;
 
--- ---------------------------------------------------------
--- Tabla cliente
--- ---------------------------------------------------------
 CREATE TABLE cliente (
     id              BIGINT       PRIMARY KEY AUTO_INCREMENT,
     rut             VARCHAR(12)  NOT NULL UNIQUE,
@@ -17,15 +11,6 @@ CREATE TABLE cliente (
     tipo            ENUM('PARTICULAR', 'CLUB', 'INSTITUCION') NOT NULL DEFAULT 'PARTICULAR'
 );
 
--- ---------------------------------------------------------
--- Tabla reserva
--- Una sola tabla para TiempoLibre y Clases (herencia "single table"):
---   - Tiempo Libre usa cantidad_jugadores y arrienda_implementos.
---   - Clases usa entrenador y nivel.
--- costo_total se guarda para conservar el precio cobrado al momento de reservar.
--- El abono (30% del costo) NO se guarda porque se calcula desde costo_total
--- (guardarlo sería una dependencia transitiva y rompería la 3FN).
--- ---------------------------------------------------------
 CREATE TABLE reserva (
     id                   BIGINT     PRIMARY KEY AUTO_INCREMENT,
     codigo               VARCHAR(8) NOT NULL UNIQUE,
@@ -50,9 +35,9 @@ CREATE TABLE reserva (
 CREATE INDEX idx_reserva_cliente     ON reserva(cliente_id);
 CREATE INDEX idx_reserva_estado_tipo ON reserva(tipo_reserva, estado);
 
--- ---------------------------------------------------------
+
 -- Datos de prueba
--- ---------------------------------------------------------
+
 INSERT INTO cliente (rut, nombre_completo, telefono, tipo) VALUES
     ('12345678-5', 'Camila Torres Muñoz',     '912345678', 'PARTICULAR'),
     ('76543210-3', 'Club Deportivo Los Andes', '987654321', 'CLUB'),
