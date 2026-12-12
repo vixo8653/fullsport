@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Ventana secundaria: formulario para crear o editar una reserva -->
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.fullsports.controller.ReservaFormController"
+      stylesheets="@style.css"
+      spacing="12" prefWidth="480">
+    <padding><Insets top="20" right="24" bottom="20" left="24"/></padding>
+
+    <HBox spacing="8">
+        <Label text="Reserva" styleClass="section-title"/>
+        <Label fx:id="lblCodigo" styleClass="section-title"/>
+    </HBox>
+
+    <!-- Datos comunes a todas las reservas -->
+    <GridPane hgap="12" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Cliente" GridPane.rowIndex="0"/>
+        <ComboBox fx:id="cbCliente" promptText="Seleccione" maxWidth="Infinity"
+                  GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Tipo de reserva" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="cbTipo" promptText="Seleccione" maxWidth="Infinity"
+                  GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Deporte" GridPane.rowIndex="2"/>
+        <ComboBox fx:id="cbDeporte" promptText="Seleccione" maxWidth="Infinity"
+                  GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Duración (horas)" GridPane.rowIndex="3"/>
+        <Spinner fx:id="spHoras" maxWidth="Infinity"
+                 GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Horario" GridPane.rowIndex="4"/>
+        <ComboBox fx:id="cbHorario" promptText="Seleccione" maxWidth="Infinity"
+                  GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+        <Label text="Estado" GridPane.rowIndex="5"/>
+        <ComboBox fx:id="cbEstado" maxWidth="Infinity"
+                  GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+    </GridPane>
+
+    <!-- Solo para Tiempo Libre -->
+    <VBox fx:id="panelTiempoLibre" spacing="8">
+        <Separator/>
+        <Label text="Datos de Tiempo Libre" style="-fx-font-weight: bold;"/>
+        <HBox spacing="12">
+            <Label text="Cantidad de jugadores (4 a 14)" minWidth="130"/>
+            <Spinner fx:id="spJugadores"/>
+        </HBox>
+        <CheckBox fx:id="chkImplementos" text="Arrienda implementos (+$3.000)"/>
+    </VBox>
+
+    <!-- Solo para Clases -->
+    <VBox fx:id="panelClases" spacing="8">
+        <Separator/>
+        <Label text="Datos de la clase" style="-fx-font-weight: bold;"/>
+        <GridPane hgap="12" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints minWidth="130"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="Entrenador" GridPane.rowIndex="0"/>
+            <TextField fx:id="txtEntrenador" promptText="Nombre del entrenador"
+                       GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            <Label text="Nivel" GridPane.rowIndex="1"/>
+            <ComboBox fx:id="cbNivel" promptText="Seleccione" maxWidth="Infinity"
+                      GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        </GridPane>
+    </VBox>
+
+    <Separator/>
+    <Label fx:id="lblCosto" style="-fx-font-weight: bold;"/>
+    <Label fx:id="lblError" style="-fx-text-fill: #c0392b;" wrapText="true"/>
+
+    <HBox spacing="8">
+        <Button text="Guardar" onAction="#guardar" styleClass="primary" defaultButton="true"/>
+        <Button text="Cancelar" onAction="#cancelar" cancelButton="true"/>
+    </HBox>
+</VBox>

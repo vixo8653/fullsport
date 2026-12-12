@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.fullsports.controller.MainController"
+            stylesheets="@style.css">
+
+    <!-- Encabezado -->
+    <top>
+        <VBox spacing="4" styleClass="header">
+            <padding><Insets top="18" right="24" bottom="18" left="24"/></padding>
+            <Label text="FULLSPORT" styleClass="brand"/>
+            <Label text="Administración de clientes y reservas deportivas" styleClass="subtitle"/>
+        </VBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+
+                <!-- Pestaña Clientes -->
+                <Tab text="Clientes">
+                    <BorderPane>
+                        <top>
+                            <VBox spacing="10">
+                                <padding><Insets top="18" right="20" bottom="12" left="20"/></padding>
+                                <Label text="Gestión de clientes" styleClass="section-title"/>
+
+                                <!-- Formulario -->
+                                <GridPane hgap="12" vgap="8">
+                                    <columnConstraints>
+                                        <ColumnConstraints/>
+                                        <ColumnConstraints/>
+                                        <ColumnConstraints/>
+                                    </columnConstraints>
+
+                                    <Label text="RUT" GridPane.rowIndex="0"/>
+                                    <Label text="Nombre completo" GridPane.columnIndex="1"/>
+                                    <Label text="Teléfono (9 dígitos)" GridPane.columnIndex="2"/>
+
+                                    <TextField fx:id="rut" promptText="12.345.678-9"
+                                               GridPane.rowIndex="1"/>
+                                    <TextField fx:id="nombre" promptText="Nombre y apellidos"
+                                               GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                    <TextField fx:id="telefono" promptText="912345678"
+                                               GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+
+                                    <Label text="Tipo de cliente" GridPane.rowIndex="2"/>
+                                    <ComboBox fx:id="tipoCliente" promptText="Seleccione" maxWidth="Infinity"
+                                              GridPane.rowIndex="3"/>
+                                </GridPane>
+
+                                <!-- Botones -->
+                                <HBox spacing="8">
+                                    <Button text="Guardar / Actualizar" onAction="#guardarCliente" styleClass="primary"/>
+                                    <Button text="Eliminar" onAction="#eliminarCliente"/>
+                                    <Button text="Limpiar" onAction="#limpiarCliente"/>
+                                    <Button text="Actualizar tabla" onAction="#cargarClientes"/>
+                                </HBox>
+
+                                <!-- Buscador: filtra la tabla mientras se escribe -->
+                                <HBox spacing="8" alignment="CENTER_LEFT">
+                                    <Label text="Buscar:"/>
+                                    <TextField fx:id="filtroClientes" promptText="RUT, nombre, teléfono o tipo"
+                                               prefWidth="320"/>
+                                </HBox>
+                            </VBox>
+                        </top>
+
+                        <!-- Tabla -->
+                        <center>
+                            <TableView fx:id="tablaClientes">
+                                <columns>
+                                    <TableColumn fx:id="colId" text="ID" prefWidth="65"/>
+                                    <TableColumn fx:id="colRut" text="RUT" prefWidth="140"/>
+                                    <TableColumn fx:id="colNombre" text="Nombre" prefWidth="300"/>
+                                    <TableColumn fx:id="colTelefono" text="Teléfono" prefWidth="150"/>
+                                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="160"/>
+                                </columns>
+                            </TableView>
+                        </center>
+                    </BorderPane>
+                </Tab>
+
+                <!-- Pestaña Reservas -->
+                <Tab text="Reservas">
+                    <BorderPane>
+                        <top>
+                            <VBox spacing="10">
+                                <padding><Insets top="18" right="20" bottom="12" left="20"/></padding>
+                                <Label text="Gestión de reservas" styleClass="section-title"/>
+
+                                <!-- Botones: Nueva y Editar abren la ventana secundaria -->
+                                <HBox spacing="8">
+                                    <Button text="Nueva reserva" onAction="#nuevaReserva" styleClass="primary"/>
+                                    <Button text="Editar" onAction="#editarReserva"/>
+                                    <Button text="Eliminar" onAction="#eliminarReserva"/>
+                                    <Button text="Actualizar tabla" onAction="#cargarReservas"/>
+                                </HBox>
+
+                                <HBox spacing="8" alignment="CENTER_LEFT">
+                                    <Label text="Buscar:"/>
+                                    <TextField fx:id="filtroReservas"
+                                               promptText="Código, cliente, tipo, deporte o estado"
+                                               prefWidth="320"/>
+                                </HBox>
+                            </VBox>
+                        </top>
+
+                        <!-- Tabla -->
+                        <center>
+                            <TableView fx:id="tablaReservas">
+                                <columns>
+                                    <TableColumn fx:id="colResCodigo" text="Código" prefWidth="80"/>
+                                    <TableColumn fx:id="colResCliente" text="Cliente" prefWidth="170"/>
+                                    <TableColumn fx:id="colResTipo" text="Tipo" prefWidth="95"/>
+                                    <TableColumn fx:id="colResDeporte" text="Deporte" prefWidth="95"/>
+                                    <TableColumn fx:id="colResHoras" text="Horas" prefWidth="55"/>
+                                    <TableColumn fx:id="colResHorario" text="Horario" prefWidth="85"/>
+                                    <TableColumn fx:id="colResEstado" text="Estado" prefWidth="95"/>
+                                    <TableColumn fx:id="colResDetalle" text="Detalle" prefWidth="200"/>
+                                    <TableColumn fx:id="colResCosto" text="Costo" prefWidth="75"/>
+                                    <TableColumn fx:id="colResAbono" text="Abono" prefWidth="75"/>
+                                </columns>
+                            </TableView>
+                        </center>
+
+                        <bottom>
+                            <HBox>
+                                <padding><Insets top="8" right="20" bottom="8" left="20"/></padding>
+                                <Label fx:id="lblTotalAbonos" style="-fx-font-weight: bold;"/>
+                            </HBox>
+                        </bottom>
+                    </BorderPane>
+                </Tab>
+
+            </tabs>
+        </TabPane>
+    </center>
+
+    <!-- Barra de estado -->
+    <bottom>
+        <HBox styleClass="status" spacing="10">
+            <padding><Insets top="10" right="20" bottom="10" left="20"/></padding>
+            <Label fx:id="estado" text="Listo."/>
+        </HBox>
+    </bottom>
+</BorderPane>
